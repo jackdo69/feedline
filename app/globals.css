@@ -1,0 +1,151 @@
+/* app/globals.css */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    @apply h-full w-full overflow-hidden;
+  }
+
+  body {
+    @apply bg-gray-900 text-green-400;
+    font-family: 'Fira Code', 'JetBrains Mono', 'Consolas', 'Monaco', monospace;
+  }
+}
+
+@layer components {
+  .terminal-container {
+    position: relative;
+    font-size: clamp(12px, 2.5vw, 16px);
+  }
+
+  /* CRT scanline effect */
+  .terminal-container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+    background-size: 100% 2px;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  /* Text glow effect */
+  .terminal-body {
+    text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+  }
+
+  /* Cursor blink animation */
+  @keyframes blink {
+    0%,
+    50% {
+      opacity: 1;
+    }
+    51%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  .terminal-input input::after {
+    content: '▋';
+    animation: blink 1s infinite;
+  }
+
+  /* Scrollbar styling */
+  .terminal-body::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .terminal-body::-webkit-scrollbar-track {
+    @apply bg-gray-800;
+  }
+
+  .terminal-body::-webkit-scrollbar-thumb {
+    @apply bg-gray-700 rounded;
+  }
+
+  .terminal-body::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-600;
+  }
+
+  /* Mobile responsive adjustments */
+  @media (max-width: 768px) {
+    .terminal-container {
+      font-size: 14px;
+    }
+
+    .terminal-body {
+      padding: 1rem;
+    }
+
+    .terminal-input {
+      padding: 0.75rem;
+    }
+
+    /* Ensure minimum tap target size on mobile */
+    .terminal-input input {
+      min-height: 44px;
+      font-size: 16px; /* Prevents iOS zoom on focus */
+    }
+  }
+
+  /* Link styling */
+  .terminal-body a {
+    @apply text-cyan-400 underline;
+    text-decoration-style: dotted;
+  }
+
+  .terminal-body a:hover {
+    @apply text-cyan-300;
+    text-shadow: 0 0 8px rgba(34, 211, 238, 0.6);
+  }
+
+  /* Loading animation */
+  @keyframes pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+
+  .animate-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+/* Custom selection color */
+::selection {
+  background-color: rgba(0, 255, 0, 0.3);
+  color: #ffffff;
+}
+
+::-moz-selection {
+  background-color: rgba(0, 255, 0, 0.3);
+  color: #ffffff;
+}
+
+/* Prevent text selection in terminal chrome */
+.terminal-header {
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+}
+
+/* Focus outline removal for terminal input */
+.terminal-input input:focus {
+  outline: none;
+  box-shadow: none;
+}

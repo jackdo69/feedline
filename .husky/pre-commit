@@ -1,0 +1,8 @@
+# pre-commit
+# Copy this file to .husky/pre-commit in your project
+# Make it executable: chmod +x .husky/pre-commit
+
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+npx lint-staged
